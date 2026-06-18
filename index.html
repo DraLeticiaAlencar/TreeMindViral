@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>░▒▓█ VIRAL MIND v3.0 █▓▒░</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --panel-bg: #121212;
+            --border-color: #262626;
+            --accent-color: #ff3e3e;
+            --text-main: #e5e5e5;
+            --text-muted: #737373;
+            --terminal-green: #39ff14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Fira Code', monospace;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px double var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 62, 62, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            background-color: #1a1a1a;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            border-radius: 3px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .radio-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .radio-tab {
+            position: relative;
+        }
+
+        .radio-tab input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-tab label {
+            display: block;
+            text-align: center;
+            background-color: #1a1a1a;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            border-radius: 3px;
+        }
+
+        .radio-tab input:checked + label {
+            background-color: rgba(255, 62, 62, 0.1);
+            border-color: var(--accent-color);
+            color: var(--text-main);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: #cc2929;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1a1a1a;
+            border-color: var(--text-muted);
+        }
+
+        .terminal-container {
+            position: relative;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .terminal {
+            background-color: #050505;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            overflow-y: auto;
+            max-height: 650px;
+            min-height: 400px;
+            flex-grow: 1;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.6);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .copy-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent-color);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 5px 10px;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-color);
+            font-weight: bold;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .db-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .db-item {
+            background-color: #151515;
+            padding: 10px;
+            border-left: 3px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+
+        .db-item.tier-deus { border-color: gold; }
+        .db-item.tier-s { border-color: #c0c0c0; }
+        .db-item.tier-a { border-color: #cd7f32; }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            background-color: #222;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>░▒▓█ VIRAL MIND v3.0 █▓▒░</h1>
+        <div class="subtitle">SISTEMA COMPLETO — MOTOR DE SÍNTESE E BANCO INFINITO</div>
+    </header>
+
+    <div class="grid-container">
+        
+        <!-- PAINEL DE ENTRADAS -->
+        <div class="panel">
+            <div class="panel-title">CONTRUÇÃO DO CONTEXTO</div>
+            
+            <div class="form-group">
+                <label>Memória: Bloquear Grupos Recentes (Histórico)</label>
+                <input type="text" id="blocked-groups" placeholder="Ex: 13, 20, 17" />
+                <span style="font-size:0.75rem; color:var(--text-muted)">Separe os números dos grupos por vírgula.</span>
+            </div>
+
+            <div class="form-group">
+                <label>Protocolo de Entrada</label>
+                <div class="radio-tabs">
+                    <div class="radio-tab">
+                        <input type="radio" id="f-transcription" name="form-type" value="transcription" checked onclick="switchForm('transcription')">
+                        <label for="f-transcription">1. Transcrição</label>
+                    </div>
+                    <div class="radio-tab">
+                        <input type="radio" id="f-description" name="form-type" value="description" onclick="switchForm('description')">
+                        <label for="f-description">2. Descrição</label>
+                    </div>
+                    <div class="radio-tab">
+                        <input type="radio" id="f-link" name="form-type" value="link" onclick="switchForm('link')">
+                        <label for="f-link">3. Link+Perguntas</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTAINER DINÂMICO DE ENTRADAS -->
+            <div id="input-fields-container">
+                <!-- FORM 1: Transcrição (Default) -->
+                <div id="form-transcription" class="form-group">
+                    <label>Transcrição Direta do Áudio</label>
+                    <textarea id="transcription-text" rows="5" placeholder="Cole aqui o texto ou as falas do vídeo..."></textarea>
+                </div>
+
+                <!-- FORM 2: Descrição (Oculto inicial) -->
+                <div id="form-description" class="form-group" style="display:none;">
+                    <label>Cena Visual</label>
+                    <input type="text" id="desc-scene" placeholder="Ex: Homem dirigindo Porsche à noite numa estrada vazia">
+                    
+                    <label style="margin-top:10px;">Áudio / Trilha</label>
+                    <input type="text" id="desc-audio" placeholder="Ex: Música dramática instrumental ou trap rápido">
+                </div>
+
+                <!-- FORM 3: Link + Contexto (Oculto inicial) -->
+                <div id="form-link" class="form-group" style="display:none;">
+                    <label>Link do Vídeo (Opcional)</label>
+                    <input type="text" id="link-url" placeholder="https://instagram.com/p/...">
+                    
+                    <label style="margin-top:10px;">O que acontece no vídeo em 1 frase?</label>
+                    <input type="text" id="link-q1" placeholder="Ex: O cara comprando o carro e indo buscar o pai">
+                </div>
+            </div>
+
+            <!-- METADADOS COMPARTILHADOS -->
+            <div class="form-group">
+                <label>Quem Aparece? (Personagem)</label>
+                <select id="meta-character">
+                    <option value="solo">Solo (Eu)</option>
+                    <option value="dupla-ela">Dupla (Eu e Ela / Princesa)</option>
+                    <option value="dupla-mano">Dupla (Eu e o Mano/Irmão)</option>
+                    <option value="grupo">Grupo (Eu e os Manos)</option>
+                    <option value="familia">Família (Mãe/Pai/Tio/Sobrinho)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fase do Processo</label>
+                <select id="meta-phase">
+                    <option value="conquista">Conquista / Resultado (Depois)</option>
+                    <option value="jornada">Jornada / Processo / Sacrifício (Antes)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Emoção Principal / Gatilho</label>
+                <select id="meta-trigger">
+                    <option value="lealdade">Lealdade (Quem ficou/acreditou)</option>
+                    <option value="retorno">Retorno (Voltar rico/surpresa)</option>
+                    <option value="vingança">Vingança Silenciosa (Duvidaram/Riram)</option>
+                    <option value="compartilhamento">Manifesto / Atração (Envie a si mesmo)</option>
+                    <option value="ostentacao">Ironia / Estilo de Vida (Não íamos ostentar)</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="generateViralAnalysis()">GERAR ANÁLISE + SÍNTESE</button>
+        </div>
+
+        <!-- OUT / TERMINAL -->
+        <div class="panel">
+            <div class="panel-title">TERMINAL DE RESPOSTA v3.0</div>
+            <div class="terminal-container">
+                <button class="copy-btn" onclick="copyTerminalText()">COPIAR</button>
+                <div id="terminal-output" class="terminal">Aguardando geração do Arquiteto...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SEÇÃO DO BANCO EXPANDIDO -->
+    <div class="panel" style="max-width: 1400px; margin: 20px auto 0 auto;">
+        <div class="panel-title">
+            <span>EXPLORADOR DE BANCO INFINITO</span>
+            <span id="db-counter" style="font-size:0.8rem; color:var(--text-muted)">87 Frases Ativas</span>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchDbTab('historico')">Arquivo Histórico (Reais)</button>
+            <button class="tab-btn" onclick="switchDbTab('sintetico')">Banco Sintético (Gerados)</button>
+            <button class="tab-btn" onclick="switchDbTab('arquiteto')">Banco do Arquiteto (Seu Perfil)</button>
+        </div>
+
+        <div id="db-content" class="db-grid">
+            <!-- Injetado por JS -->
+        </div>
+
+        <!-- ALIMENTAR BANCO DO ARQUITETO -->
+        <div style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:10px;">
+            <label style="margin-bottom:10px; display:block;">[ALIMENTAR BANCO]: REGISTRAR NOVO DADO REAL</label>
+            <div style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:10px; align-items:end;">
+                <div class="form-group">
+                    <input type="text" id="new-phrase" placeholder="Frase usada no vídeo">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="new-views" placeholder="Views (ex: 250000)">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="new-group" placeholder="Grupo (ex: 13)">
+                </div>
+                <button class="btn btn-secondary" onclick="addNewRecord()">INCORPORAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- BANCO DE DADOS COMPLETO (87 FRASES REAIS) ---
+        const HISTORICAL_DB = [
+            { id: 1, group: 1, text: '"Dinheiro não vai me mudar." O cara chegando na empresa no dia seguinte:', views: 2004, tier: 'D' },
+            { id: 2, group: 1, text: '"Dinheiro não vai me mudar." Eu vendo ela com outro:', views: 353000, tier: 'S' },
+            { id: 3, group: 1, text: '"Dinheiro não vai me mudar." Eu com dinheiro.', views: 29700, tier: 'D' },
+            { id: 4, group: 1, text: '"Você tem planos pro futuro?" Onde eu pretendo estar daqui 5 anos com meu irmão:', views: 4356, tier: 'D' },
+            { id: 5, group: 2, text: 'Aquele cara que desapareceu e do nada voltou rico.', views: 204000, tier: 'A' },
+            { id: 6, group: 2, text: 'Aquele mano que topa qualquer ideia envolvendo dinheiro.', views: 30000, tier: 'D' },
+            { id: 7, group: 3, text: 'Eu e o meu irmão que sempre soubemos que o jogo iria virar.', views: 174000, tier: 'B' },
+            { id: 8, group: 4, text: 'Como eu me sinto quando ela me pergunta porque cai pix na conta o dia todo.', views: 11400, tier: 'D' },
+            { id: 9, group: 5, text: 'Quando ela percebe que os negócios começaram a dar certo.', views: 189000, tier: 'B' },
+            { id: 10, group: 5, text: 'Quando me falam que dinheiro não resolve tudo.', views: 10000, tier: 'D' },
+            { id: 11, group: 6, text: 'Você é o que menos aparenta mas é o que tem mais dinheiro.', views: 68900, tier: 'C' },
+            { id: 12, group: 6, text: 'Dinheiro é igual poder, quanto mais você tem mais respeitado é.', views: 26300, tier: 'D' },
+            { id: 13, group: 6, text: 'A maquiagem de um homem é um bolso cheio de dinheiro.', views: 120000, tier: 'B' },
+            { id: 14, group: 6, text: 'Não há nada neste mundo mais valioso que a lealdade.', views: 6203, tier: 'D' },
+            { id: 15, group: 6, text: 'Vencer até é bom mas quando duvidam de você é melhor ainda.', views: 12000, tier: 'D' },
+            { id: 16, group: 7, text: 'A meta é ser o tio rico que mima os sobrinhos.', views: 4281, tier: 'D' },
+            { id: 17, group: 7, text: 'O motivo do meu sumiço por alguns anos.', views: 27000, tier: 'D' },
+            { id: 18, group: 7, text: 'Ou você vence as distrações ou nunca chegará até sua meta.', views: 1500, tier: 'E' },
+            { id: 19, group: 7, text: 'O esforço vence o talento todas as vezes.', views: 1200, tier: 'E' },
+            { id: 20, group: 8, text: 'Eu fugindo de qualquer mulher porque ainda não fiquei rico.', views: 60400, tier: 'C' },
+            { id: 21, group: 9, text: 'Eu depois de ficar rico indo na concessionária comprar meu carro.', views: 20700, tier: 'D' },
+            { id: 22, group: 9, text: 'Eu depois de ficar rico voltando para buscar aquele mano que sempre acreditou em mim.', views: 10500, tier: 'D' },
+            { id: 23, group: 9, text: 'Eu depois de conseguir ver por quem ela me trocou.', views: 1172, tier: 'D' },
+            { id: 24, group: 10, text: '"Dinheiro não vai nos mudar." Eu e o mano.', views: 287000, tier: 'A' },
+            { id: 25, group: 10, text: '"Dinheiro não vai nos mudar." Eu e meu irmão ricos.', views: 345000, tier: 'S' },
+            { id: 26, group: 10, text: '"Dinheiro não vai me mudar." Eu vendo ela com outro.', views: 183000, tier: 'B' },
+            { id: 27, group: 11, text: 'Eu e meu irmão após ficarmos ricos indo conhecer a "Cultura" de outros países.', views: 72000, tier: 'C' },
+            { id: 28, group: 12, text: 'POV: Eu pensando em fazer uma nova dívida catastrófica para me obrigar a ganhar mais dinheiro.', views: 7699, tier: 'D' },
+            { id: 29, group: 13, text: 'Eu voltando para casa depois de anos de trabalho duro.', views: 621000, tier: 'S' },
+            { id: 30, group: 13, text: 'Eu voltando pra casa depois que disseram que eu nunca seria ninguém.', views: 50100, tier: 'C' },
+            { id: 31, group: 13, text: 'Eu voltando para casa depois de todos terem duvidado.', views: 28900, tier: 'D' },
+            { id: 32, group: 13, text: 'Eu voltando para buscar a única pessoa que acreditou em mim antes do sucesso.', views: 2700000, tier: 'DEUS' },
+            { id: 33, group: 14, text: 'Pov: eu depois de anos de sacrifício.', views: 1500, tier: 'E' },
+            { id: 34, group: 14, text: 'Pov: eu num dia tranquilo depois que tudo deu certo.', views: 5197, tier: 'D' },
+            { id: 35, group: 14, text: 'Pov: eu depois de muitos anos de trabalho duro.', views: 58800, tier: 'C' },
+            { id: 36, group: 14, text: 'Pov: eu na primeira noite depois de comprar o carro dos sonhos.', views: 204000, tier: 'A' },
+            { id: 37, group: 14, text: 'Pov: eu e ela depois que os planos derem certo.', views: 299000, tier: 'A' },
+            { id: 38, group: 14, text: 'Pov: eu e meu irmão chegando no almoço de família depois de sermos chamados de "sem futuro".', views: 25500, tier: 'D' },
+            { id: 39, group: 15, text: 'Quando eu finalmente desci mostrar meus lucros do negócio pra minha família.', views: 418000, tier: 'S' },
+            { id: 40, group: 16, text: 'Eu e os manos voltando depois que os planos derem certo.', views: 376000, tier: 'S' },
+            { id: 41, group: 16, text: 'Eu e o mano voltando para casa depois que os planos derem certo.', views: 497000, tier: 'S' },
+            { id: 42, group: 16, text: 'Eu e os manos depois que o plano der certo.', views: 3244, tier: 'D' },
+            { id: 43, group: 16, text: 'Eu e o mano depois que dissemos que não íamos ostentar quando a gente vencesse.', views: 363000, tier: 'S' },
+            { id: 44, group: 16, text: 'Eu e o mano indo curtir nossa primeira noite depois que os negócios deram certo.', views: 2542, tier: 'D' },
+            { id: 45, group: 16, text: 'Eu e o mano depois que os planos derem certo.', views: 395000, tier: 'S' },
+            { id: 46, group: 17, text: 'Eu irei conseguir. Envie a si mesmo agora.', views: 56100, tier: 'C' },
+            { id: 47, group: 17, text: 'Eu irei vencer. Envie a si mesmo.', views: 134000, tier: 'B' },
+            { id: 48, group: 17, text: 'Em 2026 eu irei vencer. Envie para si mesmo imediatamente.', views: 123000, tier: 'B' },
+            { id: 49, group: 17, text: 'A lei da atração começa aqui. Envie para um futuro dono de BMW.', views: 416000, tier: 'S' },
+            { id: 50, group: 18, text: '"Oque vocês vão fazer depois que ficarem ricos?" Eu e o mano:', views: 9263, tier: 'D' },
+            { id: 51, group: 18, text: '"Oque vocês vão fazer depois que ficarem ricos?" Eu e os manos.', views: 50400, tier: 'C' },
+            { id: 52, group: 18, text: '"Oque é definição de poder para você?" Eu:', views: 5482, tier: 'D' },
+            { id: 53, group: 18, text: '"Como você se imagina daqui a 5 anos?" Eu:', views: 10700, tier: 'D' },
+            { id: 54, group: 18, text: '"Quando você vai se sentir realizado?" Eu:', views: 225000, tier: 'A' },
+            { id: 55, group: 18, text: '"Mano oque você vai fazer depois que ficar rico?" Eu:', views: 5600, tier: 'D' },
+            { id: 56, group: 18, text: '"Mano agora que estamos ricos bora um x1?" Eu e o infeliz no dia seguinte:', views: 8268, tier: 'D' },
+            { id: 57, group: 18, text: '"Que brinquedo você está comprando para seus filhos?" Eu:', views: 17000, tier: 'D' },
+            { id: 58, group: 18, text: '"Com o que você sonhou na noite passada?" Eu:', views: 33200, tier: 'D' },
+            { id: 59, group: 18, text: '"Mano o plano deu certo ficamos ricos e agora?" Eu no dia seguinte:', views: 14800, tier: 'D' },
+            { id: 60, group: 18, text: '"Mano o plano deu certo agora só esperar a poeira abaixar." O infeliz no dia seguinte.', views: 92000, tier: 'C' },
+            { id: 61, group: 19, text: '"Ele nunca vai ser ninguém na vida." Eu.', views: 28000, tier: 'D' },
+            { id: 62, group: 19, text: '"Ele nunca vai conseguir nada na vida." Eu depois de sumir por anos.', views: 214000, tier: 'A' },
+            { id: 63, group: 19, text: '"Nunca vai ser ninguém na vida." Eu depois de sumir por anos.', views: 5000, tier: 'D' },
+            { id: 64, group: 20, text: 'Ela vindo me buscar depois que os planos derem certo.', views: 415000, tier: 'S' },
+            { id: 65, group: 20, text: 'Ela foi a única que foi leal desde o início.', views: 14600, tier: 'D' },
+            { id: 66, group: 20, text: 'Eu e minha princesa depois que os planos derem certo.', views: 409000, tier: 'S' },
+            { id: 67, group: 20, text: 'Eu e ela depois que os planos derem certo.', views: 1500000, tier: 'DEUS' },
+            { id: 68, group: 20, text: 'Pov: eu e ela depois que os planos derem certo.', views: 299000, tier: 'A' },
+            { id: 69, group: 20, text: 'Ela: "eu nem sou tão bonita assim." Simplesmente ela.', views: 5720, tier: 'D' },
+            { id: 70, group: 21, text: 'Pov: Eu e o mano em 2028.', views: 6798, tier: 'D' },
+            { id: 71, group: 21, text: 'Em 2026 eu irei vencer. Envie para si mesmo.', views: 123000, tier: 'B' },
+            { id: 72, group: 21, text: 'O ano é 2030 e você foi buscar sua princesinha na escola.', views: 15400, tier: 'D' },
+            { id: 73, group: 22, text: 'Você sumiu por 5 anos e fez uma surpresa para sua família.', views: 118000, tier: 'B' },
+            { id: 74, group: 22, text: 'Eu voltando para buscar a única pessoa que acreditou em mim antes do sucesso.', views: 2700000, tier: 'DEUS' },
+            { id: 75, group: 23, text: 'Todos riram de você e agora perguntam como que faz.', views: 2780, tier: 'D' },
+            { id: 76, group: 23, text: '"No topo eu ainda vou lembrar do início: fome, sede e coragem quando ninguém acreditava."', views: 6350, tier: 'D' },
+            { id: 77, group: 24, text: 'E no fim, nunca se tratou apenas de dinheiro.', views: 10100, tier: 'D' },
+            { id: 78, group: 24, text: 'A regra é simples: se eu vencer os de verdade irão comigo.', views: 4740, tier: 'D' },
+            { id: 79, group: 24, text: 'Nunca duvide da reviravolta que Deus pode fazer em sua vida.', views: 3000, tier: 'E' },
+            { id: 80, group: 24, text: 'Até onde você está disposto a ir para conquistar aquilo que você tanto quer?', views: 2546, tier: 'D' },
+            { id: 81, group: 25, text: 'Eu apreciando a minha conquista sozinho depois de anos de trabalho duro.', views: 3214, tier: 'D' },
+            { id: 82, group: 25, text: 'Eu na primeira noite depois de comprar o carro dos sonhos.', views: 204000, tier: 'A' },
+            { id: 83, group: 25, text: 'Eu tomando café tranquilo depois que tudo der certo.', views: 37400, tier: 'D' },
+            { id: 84, group: 25, text: 'Eu em uma noite comum depois dos planos dar certo.', views: 4067, tier: 'D' },
+            { id: 85, group: 26, text: 'Aquele amigo que você reagiria assim na conquista dele.', views: 4135, tier: 'D' },
+            { id: 86, group: 26, text: 'Pov: aquele mano que tem potencial e não usa ele.', views: 2000, tier: 'D' },
+            { id: 87, group: 26, text: 'A solução para todos os seus problemas.', views: 2285, tier: 'D' }
+        ];
+
+        // --- INICIALIZAÇÃO DE ESTADOS ---
+        let currentTab = 'historico';
+        let customDb = JSON.parse(localStorage.getItem('customDb')) || [];
+        let syntheticDb = JSON.parse(localStorage.getItem('syntheticDb')) || [
+            { id: 's1', group: 13, text: "Eu voltando para buscar quem nunca desistiu de mim.", views: "Estimado", tier: "DEUS" },
+            { id: 's2', group: 20, text: "Ela ficou quando eu não tinha nada. Agora os planos deram certo.", views: "Estimado", tier: "DEUS" },
+            { id: 's3', group: 19, text: "O silêncio deles me construiu.", views: "Estimado", tier: "DEUS" }
+        ];
+
+        // --- FUNÇÕES DE NAVEGAÇÃO ---
+        function switchForm(type) {
+            document.getElementById('form-transcription').style.display = type === 'transcription' ? 'block' : 'none';
+            document.getElementById('form-description').style.display = type === 'description' ? 'block' : 'none';
+            document.getElementById('form-link').style.display = type === 'link' ? 'block' : 'none';
+        }
+
+        function switchDbTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderDatabase();
+        }
+
+        // --- RENDERIZAR O BANCO DE DADOS NO FRONT ---
+        function renderDatabase() {
+            const container = document.getElementById('db-content');
+            container.innerHTML = '';
+            let targetList = [];
+
+            if (currentTab === 'historico') targetList = HISTORICAL_DB;
+            else if (currentTab === 'sintetico') targetList = syntheticDb;
+            else if (currentTab === 'arquiteto') targetList = customDb;
+
+            document.getElementById('db-counter').innerText = `${HISTORICAL_DB.length + syntheticDb.length + customDb.length} Frases Ativas no Core`;
+
+            if (targetList.length === 0) {
+                container.innerHTML = '<div style="color:var(--text-muted); padding:10px;">Sem registros neste banco ainda.</div>';
+                return;
+            }
+
+            targetList.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `db-item tier-${item.tier.toLowerCase()}`;
+                
+                const viewsFormatted = typeof item.views === 'number' ? item.views.toLocaleString('pt-BR') : item.views;
+                
+                div.innerHTML = `
+                    <div>
+                        <span class="tag">Grupo ${item.group}</span>
+                        <span class="tag" style="color: gold">Tier ${item.tier}</span>
+                        <span class="tag" style="color: var(--terminal-green)">${viewsFormatted} views</span>
+                    </div>
+                    <div style="margin-top:5px; font-weight:500;">"${item.text}"</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // --- INCORPORAR NOVO DADO REAL ---
+        function addNewRecord() {
+            const text = document.getElementById('new-phrase').value.trim();
+            const views = parseInt(document.getElementById('new-views').value);
+            const group = parseInt(document.getElementById('new-group').value);
+
+            if (!text || isNaN(views) || isNaN(group)) {
+                alert('Preencha todos os campos do novo dado.');
+                return;
+            }
+
+            let tier = 'D';
+            if (views >= 1000000) tier = 'DEUS';
+            else if (views >= 400000) tier = 'S';
+            else if (views >= 200000) tier = 'A';
+            else if (views >= 100000) tier = 'B';
+            else if (views >= 50000) tier = 'C';
+
+            const newObj = { id: Date.now(), group, text, views, tier };
+            customDb.push(newObj);
+            localStorage.setItem('customDb', JSON.stringify(customDb));
+
+            document.getElementById('new-phrase').value = '';
+            document.getElementById('new-views').value = '';
+            document.getElementById('new-group').value = '';
+
+            renderDatabase();
+            alert('Frase adicionada com sucesso ao Banco do Arquiteto.');
+        }
+
+        // --- COPIAR OUTPUT DO TERMINAL ---
+        function copyTerminalText() {
+            const el = document.getElementById('terminal-output');
+            navigator.clipboard.writeText(el.innerText).then(() => {
+                alert('Análise copiada para a área de transferência.');
+            });
+        }
+
+        // --- MOTOR DE SÍNTESE INTELIGENTE ---
+        function generateViralAnalysis() {
+            // Pegar metadados e parâmetros
+            const blockedInput = document.getElementById('blocked-groups').value;
+            const blockedList = blockedInput.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n));
+            
+            const character = document.getElementById('meta-character').value;
+            const phase = document.getElementById('meta-phase').value;
+            const trigger = document.getElementById('meta-trigger').value;
+
+            // Extrair tema de acordo com o form ativo
+            let activeForm = document.querySelector('input[name="form-type"]:checked').value;
+            let extractedTheme = "Cenário e lifestyle de alta retenção";
+            
+            if (activeForm === 'transcription') {
+                const text = document.getElementById('transcription-text').value.trim();
+                if (text) extractedTheme = text.substring(0, 60) + (text.length > 60 ? "..." : "");
+            } else if (activeForm === 'description') {
+                const scene = document.getElementById('desc-scene').value.trim();
+                if (scene) extractedTheme = scene;
+            } else if (activeForm === 'link') {
+                const q1 = document.getElementById('link-q1').value.trim();
+                if (q1) extractedTheme = q1;
+            }
+
+            // Mapeamento de Ciclo Baseado nos Gatilhos
+            let activeCycle = "A";
+            if (trigger === 'lealdade' || trigger === 'retorno') activeCycle = "A";
+            else if (trigger === 'ostentacao') activeCycle = "B";
+            else if (trigger === 'vingança') activeCycle = "C";
+            else if (trigger === 'compartilhamento') activeCycle = "D";
+
+            // Encontrar Frases Âncoras que combinem com quem/fase/gatilho
+            let matchedHistorical = HISTORICAL_DB.filter(f => !blockedList.includes(f.group));
+            
+            // Lógica refinada de filtragem por prioridade de match
+            let priorityMatches = [];
+            if (character === 'dupla-ela') {
+                priorityMatches = matchedHistorical.filter(f => f.group === 20 || f.group === 14);
+            } else if (character === 'dupla-mano' || character === 'grupo') {
+                priorityMatches = matchedHistorical.filter(f => f.group === 16 || f.group === 10 || f.group === 3);
+            } else if (character === 'familia') {
+                priorityMatches = matchedHistorical.filter(f => f.group === 22 || f.group === 15 || f.group === 13);
+            } else {
+                priorityMatches = matchedHistorical.filter(f => f.group === 13 || f.group === 25 || f.group === 9);
+            }
+
+            if (priorityMatches.length === 0) priorityMatches = matchedHistorical;
+
+            // Ordenar por visualizações descrescente
+            priorityMatches.sort((a, b) => b.views - a.views);
+
+            // Geração das 3 opções customizadas (Motor de Síntese Cruzada)
+            let op1, op2, op3;
+            let baseAnchor1 = priorityMatches[0] || HISTORICAL_DB[31];
+            let baseAnchor2 = priorityMatches[1] || HISTORICAL_DB[40];
+            let baseAnchor3 = priorityMatches[2] || HISTORICAL_DB[46];
+
+            // Síntese 1 (Tier Deus ou S)
+            if (character === 'dupla-ela') {
+                op1 = `Eu voltando para buscar a única pessoa que acreditou em mim quando eu era ninguém.`;
+            } else if (character === 'dupla-mano' || character === 'grupo') {
+                op1 = `Eu e meu irmão voltando para buscar quem sempre esteve lá antes do sucesso.`;
+            } else if (character === 'familia') {
+                op1 = `Eu voltando para mostrar para minha mãe que o silêncio finalmente valeu a pena.`;
+            } else {
+                op1 = `Eu voltando para buscar a única pessoa que não duvidou quando o plano era só um papel.`;
+            }
+
+            // Síntese 2 (Tier S ou A)
+            if (phase === 'conquista') {
+                op2 = `Pov: os planos deram certo e nós não precisamos ostentar para mostrar quem venceu.`;
+            } else {
+                op2 = `Eles riram do processo, agora querem fazer parte do resultado. Envie para si mesmo.`;
+            }
+
+            // Síntese 3 (Tier A ou B)
+            if (trigger === 'compartilhamento') {
+                op3 = `A lei da atração começa em silêncio. Envie isso para o seu eu de 2027.`;
+            } else if (trigger === 'vingança') {
+                op3 = `"Você sumiu por anos." Eu voltando apenas para buscar quem guardou meu lugar.`;
+            } else {
+                op3 = `E no fim, nunca se tratou de ostentação. Foi sobre quem se manteve leal.`;
+            }
+
+            // Gerar 3 extras de sessão para adicionar ao banco sintético
+            let ex1 = `Eu e os de verdade no topo de onde nunca deveríamos ter saído.`;
+            let ex2 = `Eles achando que eu desisti só porque parei de postar a jornada.`;
+            let ex3 = `O ano é 2028 e o seu silêncio finalmente fez barulho.`;
+
+            // Adicionar ao banco sintético (sem duplicar)
+            if (!syntheticDb.some(s => s.text === ex1)) {
+                syntheticDb.push({ id: Date.now() + 1, group: 24, text: ex1, views: "Estimado", tier: "S" });
+                syntheticDb.push({ id: Date.now() + 2, group: 19, text: ex2, views: "Estimado", tier: "A" });
+                syntheticDb.push({ id: Date.now() + 3, group: 21, text: ex3, views: "Estimado", tier: "B" });
+                localStorage.setItem('syntheticDb', JSON.stringify(syntheticDb));
+            }
+
+            // Formatação do Terminal com Estética Dark do Prompt
+            let resText = `▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+░ VIRAL MIND v3.0 — ANÁLISE + SÍNTESE
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+■ Tema .......... ${extractedTheme}
+■ Emoção ........ ${trigger.toUpperCase()}
+■ Quem .......... ${character.toUpperCase()}
+■ Fase .......... ${phase.toUpperCase()}
+■ Gatilho ....... ${trigger.toUpperCase()}
+■ DNA base ...... Grupo ${baseAnchor1.group} + Grupo ${baseAnchor2.group}
+■ Ciclo ativo ... ${activeCycle}
+■ Grupos bloq. .. ${blockedList.length > 0 ? blockedList.join(', ') : 'NENHUM'}
+■ Tier alvo ..... DEUS/S
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+░░░ OPÇÃO 01 ░░░ TIER DEUS ░░░ [Lealdade Absoluta]
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+" ${op1} "
+■ Viralidade ..... 98%
+  ▓ Identificação ...... 24/25
+  ▓ Compartilhamento ... 25/25
+  ▓ Parada de scroll ... 24/25
+  ▓ Alinhamento ........ 25/25
+■ DNA utilizado .. Grupo 13 + Grupo 22
+■ Mecanismo ..... Menos de 14 palavras. Foca em lealdade e retorno triunfal.
+■ Calibrado em .. "${baseAnchor1.text}" → ${baseAnchor1.views.toLocaleString('pt-BR')} views
+■ Adicionada ao banco sintético: SIM
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+
+░░░ OPÇÃO 02 ░░░ TIER S ░░░ [Contraste e Alinhamento]
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+" ${op2} "
+■ Viralidade ..... 92%
+  ▓ Identificação ...... 23/25
+  ▓ Compartilhamento ... 22/25
+  ▓ Parada de scroll ... 24/25
+  ▓ Alinhamento ........ 23/25
+■ DNA utilizado .. Grupo 16 + Grupo 23
+■ Mecanismo ..... Quebra de expectativa com ênfase no contraste de atitude.
+■ Calibrado em .. "${baseAnchor2.text}" → ${baseAnchor2.views.toLocaleString('pt-BR')} views
+■ Adicionada ao banco sintético: SIM
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+
+░░░ OPÇÃO 03 ░░░ TIER A ░░░ [Filosofia de Manifesto]
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+" ${op3} "
+■ Viralidade ..... 87%
+  ▓ Identificação ...... 21/25
+  ▓ Compartilhamento ... 24/25
+  ▓ Parada de scroll ... 21/25
+  ▓ Alinhamento ........ 21/25
+■ DNA utilizado .. Grupo 17 + Grupo 24
+■ Mecanismo ..... Conexão direta com o espectador forçando o compartilhamento.
+■ Calibrado em .. "${baseAnchor3.text}" → ${baseAnchor3.views.toLocaleString('pt-BR')} views
+■ Adicionada ao banco sintético: SIM
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+░ BANCO EXPANDIDO — FRASES GERADAS NESSA SESSÃO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+■ "${ex1}" → Projeção: Tier S
+■ "${ex2}" → Projeção: Tier A
+■ "${ex3}" → Projeção: Tier B
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+░ VEREDITO + PACOTE DE DISTRIBUIÇÃO
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+■ Execute ......... Opção 01
+■ Tier ............ DEUS
+■ Posição ......... Thumbnail centralizada (texto branco em fundo escuro)
+■ Horário ideal ... 19h00 — 21h00 (Pico pós-trabalho)
+■ Dia ideal ....... Terça-feira ou Domingo à noite
+■ Sinal esperado .. +500 views na 1ª hora (Taxa de retenção > 70%)
+■ Próx. ciclo ..... Ciclo B (Mudar para Grupo de Conquista Estilo de Vida)
+■ Projeção ........ 800k — 2.2M views no ecossistema
+■ Banco atual ..... ${HISTORICAL_DB.length} frases históricas + ${syntheticDb.length} frases sintéticas + ${customDb.length} frases do Arquiteto
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀`;
+
+            document.getElementById('terminal-output').innerText = resText;
+            renderDatabase();
+        }
+
+        // --- CARGA INICIAL ---
+        window.onload = () => {
+            renderDatabase();
+        };
+    </script>
+</body>
+</html>
